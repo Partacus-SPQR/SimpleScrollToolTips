@@ -198,8 +198,16 @@ public class ConfigScreen extends Screen {
 
     //? if >=26.1 {
     @Override
+    //? if >=26.4 {
+    /*public void extractRenderState(GuiGraphicsExtractor context) {*/
+    //?} else {
     public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    //?}
+        //? if >=26.4 {
+        /*super.extractRenderState(context);*/
+        //?} else {
         super.extractRenderState(context, mouseX, mouseY, delta);
+        //?}
         context.centeredText(
             this.font,
             Component.translatable("simplescrolltooltips.config.title"),

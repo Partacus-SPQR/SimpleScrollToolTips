@@ -1,9 +1,9 @@
 # SimpleScrollToolTips
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.1--26.2-green)](https://minecraft.net)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.1--26.4-green)](https://minecraft.net)
 [![Fabric](https://img.shields.io/badge/Mod%20Loader-Fabric-blue)](https://fabricmc.net)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.2.0-orange)](https://modrinth.com/project/simplescrolltooltips)
+[![Version](https://img.shields.io/badge/Version-1.4.0-orange)](https://modrinth.com/project/simplescrolltooltips)
 
 **Scroll oversized item tooltips so you can actually read the parts that run off your screen.**
 
@@ -54,8 +54,8 @@ Edit in **Mod Menu**, or directly in `config/simplescrolltooltips.json`:
 
 ## Requirements
 
-- **Minecraft** 26.1, 26.1.2, or 26.2
-- **Fabric Loader** 0.16.0+
+- **Minecraft** 26.1, 26.1.2, 26.2, 26.3, or 26.4
+- **Fabric Loader** 0.20.1+ for 26.3 and 26.4 (0.16.0+ for earlier versions)
 - **Fabric API**
 - **Java** 25
 - (optional) **Mod Menu** for in-game config
@@ -64,6 +64,8 @@ Edit in **Mod Menu**, or directly in `config/simplescrolltooltips.json`:
 
 | Minecraft | Mod Version | Fabric Loader | Java |
 |-----------|-------------|---------------|------|
+| 26.4 | 1.4.0 | 0.20.1+ | 25 |
+| 26.3 | 1.3.0 | 0.20.1+ | 25 |
 | 26.2 | 1.2.0 | 0.16.0+ | 25 |
 | 26.1.2 | 1.2.0 | 0.16.0+ | 25 |
 | 26.1 | 1.2.0 | 0.16.0+ | 25 |

@@ -24,25 +24,34 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * MixinScreen and MixinGuiGraphicsExtractor.
  */
 @Mixin(AbstractContainerScreen.class)
-public class MixinAbstractContainerScreen<T extends AbstractContainerMenu> extends Screen {
+public abstract class MixinAbstractContainerScreen<T extends AbstractContainerMenu> extends Screen {
 
+    //? if >=26.4 {
+    /*@Shadow
+    protected abstract net.minecraft.client.gui.components.inventory.SlotWidget getHoveredSlot();*/
+    //?} else {
     @Shadow
     protected Slot hoveredSlot;
+    //?}
 
     @Unique
     private Slot simplescrolltooltips_previousSlot;
 
-    //? if >=26.1 {
-    @Inject(method = "extractTooltip", at = @At("HEAD"))
-    private void onExtractTooltip(GuiGraphicsExtractor context, int x, int y, CallbackInfo ci) {
+    //? if >=26.4 {
+    /*@Inject(method = "extractRenderState", at = @At("HEAD"))*/
     //?} else {
-    /*@Inject(method = "renderTooltip", at = @At("HEAD"))
-    private void onRenderTooltip(GuiGraphics guiGraphics, int x, int y, CallbackInfo ci) {
-    *///?}
+    @Inject(method = "extractTooltip", at = @At("HEAD"))
+    //?}
+    private void onExtractTooltip(CallbackInfo ci) {
         SimpleScrollToolTipsClient main = SimpleScrollToolTipsClient.getInstance();
         if (main == null) return;
 
+        //? if >=26.4 {
+        /*var widget = getHoveredSlot();
+        Slot currentSlot = widget == null ? null : widget.slot();*/
+        //?} else {
         Slot currentSlot = this.hoveredSlot;
+        //?}
         if (currentSlot != this.simplescrolltooltips_previousSlot) {
             this.simplescrolltooltips_previousSlot = currentSlot;
             main.onSlotHover(currentSlot);

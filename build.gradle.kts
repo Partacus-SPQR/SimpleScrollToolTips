@@ -56,7 +56,10 @@ tasks {
         inputs.property("minecraft", project.property("mod.mc_dep"))
         inputs.property("java_version", javaVersion)
 
+        val minimumLoader = if (stonecutter.current.version in setOf("26.3", "26.4")) project.property("deps.fabric_loader") else "0.16.0"
+        inputs.property("minimumLoader", minimumLoader)
         val props = mapOf(
+            "minimumLoader" to minimumLoader,
             "id" to project.property("mod.id"),
             "name" to project.property("mod.name"),
             "version" to project.property("mod.version"),
@@ -84,5 +87,15 @@ tasks {
 
     compileJava {
         options.release = javaVersion
+    }
+}
+
+if (stonecutter.current.version in setOf("26.3", "26.4")) {
+    fabricApi.configureTests {
+        createSourceSet = true
+        modId = "simplescrolltooltips_test"
+        enableGameTests = false
+        enableClientGameTests = true
+        clearRunDirectory = false
     }
 }

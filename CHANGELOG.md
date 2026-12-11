@@ -2,6 +2,14 @@
 
 All notable changes to SimpleScrollToolTips will be documented in this file.
 
+## [1.4.0] - Minecraft 26.4
+
+- Updated slot tracking so switching to another item resets the tooltip scroll position in the new inventory UI.
+
+## [1.3.0] - Minecraft 26.3
+
+- Updated arrow-key scrolling and Shift-wheel input for Minecraft’s new keyboard controls.
+
 ## [1.2.0] - 2026-07-08
 
 ### Added
